@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AguaMarina Spa-Apart — Tu Oasis de Relax y Confort</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal:     '#14b8a6',
+            'teal-d': '#0d9488',
+            'teal-l': '#5eead4',
+            'teal-xl':'#ccfbf1',
+            sage:     '#84cc16',
+            'sage-l': '#d9f99d',
+            slate:    '#f1f5f9',
+            ink:      '#1e293b',
+            'ink-m':  '#64748b',
+          },
+          fontFamily: {
+            serif: ['Playfair Display','Georgia','serif'],
+            sans:  ['Inter','sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family:'Inter',sans-serif; color:#1e293b; background:#f8fafc; }
+
+    /* paper-like background */
+    .bg-canvas { background: linear-gradient(160deg,#f8fafc 0%,#f0fdfa 100%); }
+
+    /* grain */
+    .grain::after {
+      content:''; position:absolute; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events:none; z-index:1;
+    }
+
+    /* reveal */
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease,transform .7s ease; }
+    .reveal.on { opacity:1; transform:none; }
+    .d1{transition-delay:.08s} .d2{transition-delay:.16s}
+    .d3{transition-delay:.24s} .d4{transition-delay:.32s}
+
+    /* nav link */
+    .nav-a {
+      font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+      font-weight:500; color:#475569; position:relative; padding-bottom:2px;
+      transition:color .3s;
+    }
+    .nav-a::after {
+      content:''; position:absolute; bottom:0; left:0; right:100%;
+      height:1.5px; background:#14b8a6; transition:right .3s;
+    }
+    .nav-a:hover { color:#14b8a6; }
+    .nav-a:hover::after { right:0; }
+
+    /* mobile nav */
+    #mob-menu { max-height:0; opacity:0; overflow:hidden; transition:max-height .4s ease,opacity .4s ease; }
+    #mob-menu.open { max-height:360px; opacity:1; }
+
+    /* hero gradient */
+    .hero-overlay {
+      background: linear-gradient(120deg,rgba(20,184,166,.18) 0%,rgba(8,145,178,.06) 50%,transparent 100%),
+                  linear-gradient(to bottom,rgba(248,250,252,.95) 0%,rgba(248,250,252,.5) 60%,transparent 100%);
+    }
+
+    /* service card */
+    .svc-card {
+      transition: transform .35s ease, box-shadow .35s ease;
+      background: white;
+    }
+    .svc-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(20,184,166,.12); }
+    .svc-icon { background: linear-gradient(135deg,#ccfbf1,#a7f3d0); }
+
+    /* gallery image zoom */
+    .gal-img img { transition:transform .6s ease; }
+    .gal-img:hover img { transform:scale(1.06); }
+
+    /* teal btn */
+    .btn-teal {
+      background:#14b8a6; color:white;
+      font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+      transition:background .3s,transform .2s,box-shadow .3s;
+    }
+    .btn-teal:hover { background:#0d9488; transform:translateY(-2px); box-shadow:0 10px 28px rgba(20,184,166,.4); }
+
+    /* outline teal */
+    .btn-outline {
+      border:1.5px solid rgba(20,184,166,.5); color:#14b8a6;
+      font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; font-weight:600;
+      transition:border-color .3s,background .3s,color .3s;
+    }
+    .btn-outline:hover { border-color:#14b8a6; background:#14b8a6; color:white; }
+
+    /* form input */
+    .form-input {
+      background:white; border:1px solid #e2e8f0;
+      font-size:.85rem; color:#1e293b;
+      transition:border-color .3s,box-shadow .3s;
+      outline:none;
+    }
+    .form-input:focus { border-color:#14b8a6; box-shadow:0 0 0 3px rgba(20,184,166,.12); }
+
+    /* water ripple decoration */
+    .ripple {
+      position:absolute; border-radius:50%;
+      border:1px solid rgba(20,184,166,.15);
+      animation:ripple-out 6s linear infinite;
+    }
+    @keyframes ripple-out {
+      0%  { transform:scale(.8); opacity:.8; }
+      100%{ transform:scale(2.4); opacity:0; }
+    }
+
+    /* tag */
+    .stag {
+      display:inline-flex; align-items:center; gap:.6rem;
+      font-size:.62rem; letter-spacing:.36em; text-transform:uppercase; font-weight:600;
+    }
+    .stag::before { content:''; display:block; width:1.8rem; height:1.5px; background:currentColor; }
+
+    /* wave divider */
+    .wave { line-height:0; }
+  </style>
+</head>
+<body class="bg-canvas">
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-400">
+  <div class="bg-white/85 backdrop-blur-md border-b border-teal/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 sm:h-[4.2rem]">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 select-none">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-teal to-teal-d flex items-center justify-center flex-shrink-0">
+          <i class="fa-solid fa-water text-white text-xs"></i>
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-serif font-bold text-teal-d text-base leading-none">AguaMarina</span>
+          <span class="text-[.5rem] tracking-[.28em] uppercase text-ink-m font-semibold">Spa · Apart</span>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-7">
+        <a href="#complejo" class="nav-a">El Complejo</a>
+        <a href="#servicios" class="nav-a">Servicios</a>
+        <a href="#galeria" class="nav-a">Galería</a>
+        <a href="#reservas" class="nav-a">Reservas</a>
+        <a href="#contacto" class="nav-a">Contacto</a>
+      </nav>
+
+      <!-- CTA + burger -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5491100000000?text=Hola!%20Quisiera%20consultar%20disponibilidad%20en%20AguaMarina%20Spa-Apart."
+           target="_blank"
+           class="btn-teal hidden sm:inline-flex items-center gap-2 px-5 py-2.5">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          Reservar
+        </a>
+        <button id="burger" aria-label="Menú"
+                class="md:hidden flex flex-col gap-[5px] p-2">
+          <span class="block w-6 h-[1.5px] bg-teal-d transition-all duration-300"></span>
+          <span class="block w-4 h-[1.5px] bg-teal transition-all duration-300"></span>
+          <span class="block w-6 h-[1.5px] bg-teal-d transition-all duration-300"></span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mob-menu" class="md:hidden border-t border-teal/8 px-5">
+      <nav class="flex flex-col gap-4 py-5">
+        <a href="#complejo"  class="nav-a py-1">El Complejo</a>
+        <a href="#servicios" class="nav-a py-1">Servicios</a>
+        <a href="#galeria"   class="nav-a py-1">Galería</a>
+        <a href="#reservas"  class="nav-a py-1">Reservas</a>
+        <a href="#contacto"  class="nav-a py-1">Contacto</a>
+        <a href="https://wa.me/5491100000000" target="_blank"
+           class="btn-teal inline-flex justify-center items-center gap-2 px-5 py-3 mt-1">
+          <i class="fa-brands fa-whatsapp"></i> Consultar por WhatsApp
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="relative min-h-screen flex flex-col justify-center overflow-hidden pt-16">
+
+  <!-- BG Image -->
+  <img
+    src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1800&q=85&auto=format&fit=crop"
+    alt="AguaMarina Spa — pileta y jardín vertical"
+    class="absolute inset-0 w-full h-full object-cover object-center"
+    loading="eager"
+  />
+  <!-- Overlay -->
+  <div class="absolute inset-0 hero-overlay"></div>
+  <!-- Decorative ripples -->
+  <div class="ripple absolute bottom-24 right-24 w-48 h-48" style="animation-delay:0s;"></div>
+  <div class="ripple absolute bottom-24 right-24 w-48 h-48" style="animation-delay:2s;"></div>
+  <div class="ripple absolute bottom-24 right-24 w-48 h-48" style="animation-delay:4s;"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 sm:py-0 w-full grid lg:grid-cols-2 gap-12 items-center">
+
+    <!-- Text -->
+    <div>
+      <div class="stag text-teal mb-7">Complejo Turístico & Spa</div>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.08] text-ink mb-6">
+        Tu oasis de<br/>
+        <em class="text-teal not-italic">relax y confort</em><br/>
+        te espera
+      </h1>
+      <p class="text-ink-m text-sm sm:text-base leading-relaxed max-w-lg mb-10 font-light">
+        Departamentos equipados de lujo, spa con circuitos de relajación, pileta climatizada y un entorno verde diseñado para reconectar tu cuerpo y mente.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 mb-14">
+        <a href="https://wa.me/5491100000000?text=Hola!%20Quisiera%20consultar%20disponibilidad." target="_blank"
+           class="btn-teal inline-flex justify-center items-center gap-2.5 px-8 py-4">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          Consultar Disponibilidad
+        </a>
+        <a href="#servicios"
+           class="btn-outline inline-flex justify-center items-center gap-2 px-8 py-4">
+          Ver Servicios
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <!-- mini badges -->
+      <div class="flex flex-wrap gap-3">
+        <div class="flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-teal/15 px-4 py-2">
+          <i class="fa-solid fa-spa text-teal text-xs"></i>
+          <span class="text-xs font-medium text-ink-m">Spa Premium</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-teal/15 px-4 py-2">
+          <i class="fa-solid fa-swimming-pool text-teal text-xs"></i>
+          <span class="text-xs font-medium text-ink-m">Pileta Climatizada</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-teal/15 px-4 py-2">
+          <i class="fa-solid fa-leaf text-teal text-xs"></i>
+          <span class="text-xs font-medium text-ink-m">Entorno Natural</span>
+        </div>
+        <div class="flex items-center gap-2 bg-white/70 backdrop-blur-sm border border-teal/15 px-4 py-2">
+          <i class="fa-solid fa-utensils text-teal text-xs"></i>
+          <span class="text-xs font-medium text-ink-m">Desayuno Incluido</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero image card (desktop) -->
+    <div class="hidden lg:block relative">
+      <div class="relative overflow-hidden shadow-2xl" style="border-radius:2px;">
+        <img
+          src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?w=900&q=85&auto=format&fit=crop"
+          alt="Pileta AguaMarina"
+          class="w-full aspect-[4/3] object-cover"
+        />
+        <!-- Floating stats card -->
+        <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-5 py-4 shadow-lg border border-teal/10">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-xl flex items-center justify-center">
+              <i class="fa-solid fa-star text-teal text-sm"></i>
+            </div>
+            <div>
+              <div class="font-serif font-bold text-ink text-lg leading-none">4.9 ★</div>
+              <div class="text-ink-m text-[.62rem] mt-0.5 tracking-wide">+320 huéspedes satisfechos</div>
+            </div>
+          </div>
+        </div>
+        <!-- Teal border accent -->
+        <div class="absolute top-4 left-4 right-4 bottom-4 border border-white/20 pointer-events-none"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-teal/50">
+    <span class="text-[.55rem] tracking-[.3em] uppercase">Explorar</span>
+    <i class="fa-solid fa-chevron-down text-xs animate-bounce"></i>
+  </div>
+
+</section>
+
+
+<!-- ════════════════ STATS STRIP ════════════════ -->
+<div class="bg-teal py-10 sm:py-12 overflow-hidden relative">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute inset-0" style="background-image:repeating-linear-gradient(90deg,white 0,white 1px,transparent 0,transparent 50%);background-size:60px 60px;"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+    <div>
+      <div class="font-serif text-3xl font-bold">12</div>
+      <div class="text-white/65 text-[.68rem] tracking-[.18em] uppercase mt-1">Departamentos</div>
+    </div>
+    <div>
+      <div class="font-serif text-3xl font-bold">5</div>
+      <div class="text-white/65 text-[.68rem] tracking-[.18em] uppercase mt-1">Circuitos Spa</div>
+    </div>
+    <div>
+      <div class="font-serif text-3xl font-bold">∞</div>
+      <div class="text-white/65 text-[.68rem] tracking-[.18em] uppercase mt-1">Momentos Únicos</div>
+    </div>
+    <div>
+      <div class="font-serif text-3xl font-bold">4.9</div>
+      <div class="text-white/65 text-[.68rem] tracking-[.18em] uppercase mt-1">Calificación Promedio</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════ SOBRE EL COMPLEJO ════════════════ -->
+<section id="complejo" class="py-24 sm:py-32 bg-canvas">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Images mosaic -->
+      <div class="reveal d1 grid grid-cols-2 gap-3">
+        <div class="gal-img row-span-2 overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&q=80&auto=format&fit=crop"
+            alt="Spa AguaMarina" class="w-full h-full object-cover" style="min-height:280px;" loading="lazy" />
+        </div>
+        <div class="gal-img overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1561501900-3701fa6a0864?w=500&q=80&auto=format&fit=crop"
+            alt="Habitación premium" class="w-full h-full object-cover" style="min-height:135px;" loading="lazy" />
+        </div>
+        <div class="gal-img overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=500&q=80&auto=format&fit=crop"
+            alt="Jardín vertical" class="w-full h-full object-cover" style="min-height:135px;" loading="lazy" />
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal d2">
+        <div class="stag text-teal mb-6">El Complejo</div>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-ink mb-6">
+          Donde el confort<br/>
+          abraza la <em class="text-teal">naturaleza</em>
+        </h2>
+        <p class="text-ink-m text-sm leading-relaxed mb-5 font-light">
+          AguaMarina Spa-Apart nació de la convicción de que el verdadero descanso ocurre cuando tu entorno te inspira. Diseñamos cada rincón del complejo para que cada huésped viva la perfecta dualidad: la autonomía y privacidad de un departamento equipado de lujo, con el cuidado y los rituales de bienestar de un spa de alta gama.
+        </p>
+        <p class="text-ink-m text-sm leading-relaxed mb-8 font-light">
+          Jardines verticales vivos, aguas termales en nuestro circuito de hidroterapia, aromas naturales y una arquitectura que dialoga con la luz. Cada detalle fue pensado para que tu estadía sea, simplemente, inolvidable.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-9 h-9 bg-teal-xl flex items-center justify-center mt-0.5">
+              <i class="fa-solid fa-check text-teal-d text-sm"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-ink text-sm">Departamentos con cocina completa</div>
+              <div class="text-ink-m text-xs leading-relaxed mt-0.5 font-light">Equipados con electrodomésticos de primera línea, ropa de cama premium y smart TV.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-9 h-9 bg-teal-xl flex items-center justify-center mt-0.5">
+              <i class="fa-solid fa-check text-teal-d text-sm"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-ink text-sm">Acceso ilimitado al Spa durante tu estadía</div>
+              <div class="text-ink-m text-xs leading-relaxed mt-0.5 font-light">Circuito de hidroterapia, sauna finlandés, salas de vapor y masajes a pedido.</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-9 h-9 bg-teal-xl flex items-center justify-center mt-0.5">
+              <i class="fa-solid fa-check text-teal-d text-sm"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-ink text-sm">Check-in flexible y atención 24 hs.</div>
+              <div class="text-ink-m text-xs leading-relaxed mt-0.5 font-light">Equipo siempre disponible para hacer tu visita perfecta, sin importar el horario.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════ SERVICIOS ════════════════ -->
+<section id="servicios" class="py-24 sm:py-32 bg-slate/60">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <div class="stag text-teal justify-center mb-5">Amenities & Servicios</div>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ink leading-tight">
+        Todo lo que necesitás<br/>
+        para <em class="text-teal">desconectarte</em>
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Card 1 -->
+      <div class="svc-card reveal d1 p-8 border border-teal/8 shadow-sm group">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110">
+          <i class="fa-solid fa-building text-teal-d text-xl"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink mb-3 leading-tight">Departamentos Equipados</h3>
+        <p class="text-ink-m text-sm leading-relaxed font-light mb-5">
+          Espacios modernos con cocina completa, living con smart TV 4K, WiFi de alta velocidad, ropa de cama de algodón egipcio y terraza privada.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">1–4 Personas</span>
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">Cocina Full</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="svc-card reveal d2 p-8 border border-teal/8 shadow-sm group">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110">
+          <i class="fa-solid fa-spa text-teal-d text-xl"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink mb-3 leading-tight">Spa & Circuitos de Relax</h3>
+        <p class="text-ink-m text-sm leading-relaxed font-light mb-5">
+          Hidroterapia con jacuzzi, sauna finlandés, sala de vapor, duchas de contraste y tratamientos corporales con cosméticos orgánicos premium.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">Acceso Incluido</span>
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">Masajes</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="svc-card reveal d3 p-8 border border-teal/8 shadow-sm group">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110">
+          <i class="fa-solid fa-water-ladder text-teal-d text-xl"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink mb-3 leading-tight">Pileta & Solárium</h3>
+        <p class="text-ink-m text-sm leading-relaxed font-light mb-5">
+          Pileta climatizada a 30°C con vista al jardín vertical, reposeras exclusivas, toallas premium y bar de jugos naturales a metros del agua.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">Todo el año</span>
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">30° C</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="svc-card reveal d4 p-8 border border-teal/8 shadow-sm group">
+        <div class="svc-icon w-14 h-14 flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-110">
+          <i class="fa-solid fa-mug-saucer text-teal-d text-xl"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink mb-3 leading-tight">Desayuno & Atención</h3>
+        <p class="text-ink-m text-sm leading-relaxed font-light mb-5">
+          Desayuno saludable incluido todos los días con opciones orgánicas, veganas y sin TACC. Concierge personal disponible 24 hs por WhatsApp.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">Incluido</span>
+          <span class="text-[.6rem] bg-teal-xl text-teal-d px-2.5 py-1 font-semibold tracking-wide">Concierge 24 hs</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Extra row -->
+    <div class="grid sm:grid-cols-3 gap-6 mt-6">
+      <div class="svc-card reveal d1 p-6 border border-teal/8 shadow-sm flex items-start gap-4">
+        <div class="flex-shrink-0 w-10 h-10 bg-teal-xl flex items-center justify-center">
+          <i class="fa-solid fa-wifi text-teal-d"></i>
+        </div>
+        <div>
+          <h4 class="font-semibold text-ink text-sm mb-1">WiFi Fibra Óptica</h4>
+          <p class="text-ink-m text-xs font-light">300 Mbps en todo el complejo, sin límites.</p>
+        </div>
+      </div>
+      <div class="svc-card reveal d2 p-6 border border-teal/8 shadow-sm flex items-start gap-4">
+        <div class="flex-shrink-0 w-10 h-10 bg-teal-xl flex items-center justify-center">
+          <i class="fa-solid fa-car text-teal-d"></i>
+        </div>
+        <div>
+          <h4 class="font-semibold text-ink text-sm mb-1">Estacionamiento Cubierto</h4>
+          <p class="text-ink-m text-xs font-light">Cochera privada incluida sin cargo.</p>
+        </div>
+      </div>
+      <div class="svc-card reveal d3 p-6 border border-teal/8 shadow-sm flex items-start gap-4">
+        <div class="flex-shrink-0 w-10 h-10 bg-teal-xl flex items-center justify-center">
+          <i class="fa-solid fa-shield text-teal-d"></i>
+        </div>
+        <div>
+          <h4 class="font-semibold text-ink text-sm mb-1">Seguridad 24 hs.</h4>
+          <p class="text-ink-m text-xs font-light">Cámaras y personal de seguridad en el ingreso.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ GALERÍA ════════════════ -->
+<section id="galeria" class="py-24 sm:py-32 bg-canvas">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <div class="text-center mb-14 reveal">
+      <div class="stag text-teal justify-center mb-5">Galería</div>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-ink leading-tight">
+        Una experiencia que<br/>
+        se <em class="text-teal">ve y se siente</em>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 reveal">
+
+      <div class="gal-img row-span-2 col-span-2 overflow-hidden shadow-md cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80&auto=format&fit=crop"
+          alt="Pileta premium" class="w-full h-full object-cover" style="min-height:320px;" loading="lazy" />
+      </div>
+
+      <div class="gal-img overflow-hidden shadow-md cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80&auto=format&fit=crop"
+          alt="Habitación de lujo" class="w-full h-full object-cover" style="min-height:155px;" loading="lazy" />
+      </div>
+
+      <div class="gal-img overflow-hidden shadow-md cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1554057009-ced55e817b46?w=600&q=80&auto=format&fit=crop"
+          alt="Spa relax" class="w-full h-full object-cover" style="min-height:155px;" loading="lazy" />
+      </div>
+
+      <div class="gal-img overflow-hidden shadow-md cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1600011689032-8b628b8a8747?w=600&q=80&auto=format&fit=crop"
+          alt="Sauna" class="w-full h-full object-cover" style="min-height:155px;" loading="lazy" />
+      </div>
+
+      <div class="gal-img overflow-hidden shadow-md cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&q=80&auto=format&fit=crop"
+          alt="Jardín vertical" class="w-full h-full object-cover" style="min-height:155px;" loading="lazy" />
+      </div>
+
+      <div class="gal-img overflow-hidden shadow-md cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1578898887932-dce23a595ad4?w=600&q=80&auto=format&fit=crop"
+          alt="Desayuno premium" class="w-full h-full object-cover" style="min-height:155px;" loading="lazy" />
+      </div>
+
+      <div class="gal-img overflow-hidden shadow-md cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80&auto=format&fit=crop"
+          alt="Interior del apart" class="w-full h-full object-cover" style="min-height:155px;" loading="lazy" />
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ TESTIMONIOS ════════════════ -->
+<div class="bg-teal/5 border-y border-teal/10 py-16">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <div class="reveal d1 bg-white p-7 border border-teal/8 shadow-sm">
+        <div class="flex gap-1 text-teal text-sm mb-4">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="font-serif text-ink italic text-base leading-relaxed mb-5">
+          "Una experiencia absolutamente mágica. El spa supera cualquier expectativa y los departamentos son impecables. Volvemos sin dudas."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-teal-xl flex items-center justify-center text-teal-d font-bold text-sm">L</div>
+          <div>
+            <div class="text-ink font-semibold text-sm">Laura M.</div>
+            <div class="text-ink-m text-xs">Huésped · Febrero 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal d2 bg-white p-7 border border-teal/8 shadow-sm">
+        <div class="flex gap-1 text-teal text-sm mb-4">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="font-serif text-ink italic text-base leading-relaxed mb-5">
+          "La pileta climatizada en invierno es una maravilla. El trato personalizado del equipo hace que te sientas en casa, pero en un hotel 5 estrellas."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-teal-xl flex items-center justify-center text-teal-d font-bold text-sm">R</div>
+          <div>
+            <div class="text-ink font-semibold text-sm">Rodrigo & Sofía</div>
+            <div class="text-ink-m text-xs">Huéspedes · Enero 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal d3 bg-white p-7 border border-teal/8 shadow-sm">
+        <div class="flex gap-1 text-teal text-sm mb-4">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="font-serif text-ink italic text-base leading-relaxed mb-5">
+          "Vine por trabajo y terminé reservando el fin de semana para traer a mi familia. El jardín vertical y el silencio que transmite son únicos."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-teal-xl flex items-center justify-center text-teal-d font-bold text-sm">M</div>
+          <div>
+            <div class="text-ink font-semibold text-sm">Martín K.</div>
+            <div class="text-ink-m text-xs">Huésped frecuente</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════ RESERVAS ════════════════ -->
+<section id="reservas" class="py-24 sm:py-32 relative overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?w=1600&q=80&auto=format&fit=crop"
+      alt="bg reservas" class="w-full h-full object-cover" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-br from-teal-d/90 via-teal/85 to-[#0d9488]/90"></div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center">
+    <div class="stag text-white/70 justify-center mb-6">Chequeá Disponibilidad</div>
+    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-5">
+      Tu próxima escapada<br/>comienza aquí
+    </h2>
+    <p class="text-white/65 text-sm leading-relaxed mb-12 max-w-md mx-auto font-light">
+      Completá los datos y te contactamos en minutos para confirmar tu reserva sin cargo.
+    </p>
+
+    <!-- Pseudo-form -->
+    <div class="reveal bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-8 max-w-3xl mx-auto">
+      <div class="grid sm:grid-cols-3 gap-4 mb-5">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-white/70 text-[.62rem] tracking-[.22em] uppercase font-semibold text-left">Check-in</label>
+          <input type="date" class="form-input px-4 py-3 w-full" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-white/70 text-[.62rem] tracking-[.22em] uppercase font-semibold text-left">Check-out</label>
+          <input type="date" class="form-input px-4 py-3 w-full" />
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label class="text-white/70 text-[.62rem] tracking-[.22em] uppercase font-semibold text-left">Huéspedes</label>
+          <select class="form-input px-4 py-3 w-full">
+            <option>1 persona</option>
+            <option>2 personas</option>
+            <option>3 personas</option>
+            <option>4 personas</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input type="text" placeholder="Tu nombre completo" class="form-input px-4 py-3 flex-1" />
+        <a href="https://wa.me/5491100000000?text=Hola!%20Quiero%20hacer%20una%20reserva%20en%20AguaMarina%20Spa-Apart."
+           target="_blank"
+           class="btn-teal inline-flex justify-center items-center gap-2.5 px-8 py-3 flex-shrink-0 shadow-lg">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          Verificar Disponibilidad
+        </a>
+      </div>
+    </div>
+
+    <!-- Mini assurance -->
+    <div class="flex flex-wrap justify-center gap-6 mt-10 text-white/55 text-xs">
+      <div class="flex items-center gap-2"><i class="fa-solid fa-lock text-teal-l"></i> Reserva 100% segura</div>
+      <div class="flex items-center gap-2"><i class="fa-solid fa-rotate-left text-teal-l"></i> Cancelación flexible</div>
+      <div class="flex items-center gap-2"><i class="fa-solid fa-headset text-teal-l"></i> Atención 24 hs.</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ CONTACTO / FOOTER ════════════════ -->
+<footer id="contacto" class="bg-ink py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <!-- Top footer grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14 pb-14 border-b border-white/8">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal to-teal-d flex items-center justify-center">
+            <i class="fa-solid fa-water text-white text-sm"></i>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-white text-lg leading-none">AguaMarina</div>
+            <div class="text-[.5rem] tracking-[.28em] uppercase text-white/40 font-semibold">Spa · Apart</div>
+          </div>
+        </div>
+        <p class="text-white/45 text-sm leading-relaxed font-light max-w-xs mb-6">
+          Tu lugar de descanso y bienestar. Departamentos equipados, spa de alta gama y pileta climatizada en un entorno natural único.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 bg-white/8 hover:bg-teal transition-colors flex items-center justify-center text-white/50 hover:text-white">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 bg-white/8 hover:bg-teal transition-colors flex items-center justify-center text-white/50 hover:text-white">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="#" class="w-9 h-9 bg-white/8 hover:bg-teal transition-colors flex items-center justify-center text-white/50 hover:text-white">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Horarios -->
+      <div>
+        <div class="text-[.6rem] tracking-[.3em] uppercase text-teal font-semibold mb-5">Horarios</div>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between gap-4">
+            <span class="text-white/50 font-light">Lun – Vie</span>
+            <span class="text-white font-medium">08:00 – 22:00</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-white/50 font-light">Sáb – Dom</span>
+            <span class="text-white font-medium">07:00 – 23:00</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-white/50 font-light">Check-in</span>
+            <span class="text-white font-medium">14:00 hs.</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-white/50 font-light">Check-out</span>
+            <span class="text-white font-medium">11:00 hs.</span>
+          </div>
+        </div>
+        <div class="mt-5 inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+          <span class="text-green-400 text-[.6rem] tracking-[.15em] uppercase font-semibold">Abierto ahora</span>
+        </div>
+      </div>
+
+      <!-- Contacto -->
+      <div>
+        <div class="text-[.6rem] tracking-[.3em] uppercase text-teal font-semibold mb-5">Contacto</div>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-teal text-sm mt-0.5 flex-shrink-0"></i>
+            <span class="text-white/55 text-sm font-light leading-relaxed">Av. del Lago 1250,<br/>Buenos Aires, Argentina</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-phone text-teal text-sm flex-shrink-0"></i>
+            <a href="tel:+5491100000000" class="text-white/55 text-sm font-light hover:text-teal transition-colors">+54 9 11 0000-0000</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-envelope text-teal text-sm flex-shrink-0"></i>
+            <a href="mailto:info@aguamarina.com.ar" class="text-white/55 text-sm font-light hover:text-teal transition-colors">info@aguamarina.com.ar</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-brands fa-whatsapp text-teal text-sm flex-shrink-0"></i>
+            <a href="https://wa.me/5491100000000" target="_blank" class="text-white/55 text-sm font-light hover:text-teal transition-colors">Escribinos al WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="text-white/25 text-xs tracking-wide">
+        © 2025 AguaMarina Spa-Apart · Todos los derechos reservados
+      </div>
+      <div class="text-teal/45 text-[.62rem] tracking-[.1em]">
+        Desplegado en la nube por <span class="text-teal font-semibold">Estudio Digital</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ════════════════ FLOATING WA BUTTON ════════════════ -->
+<a href="https://wa.me/5491100000000?text=Hola!%20Quisiera%20consultar%20disponibilidad%20en%20AguaMarina." target="_blank"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 hover:shadow-green-500/40"
+   style="border-radius:50%;" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp text-white text-2xl"></i>
+</a>
+
+
+<!-- JS -->
+<script>
+  // Burger
+  const burger = document.getElementById('burger');
+  const mobMenu = document.getElementById('mob-menu');
+  burger.addEventListener('click', () => mobMenu.classList.toggle('open'));
+  mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobMenu.classList.remove('open')));
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
