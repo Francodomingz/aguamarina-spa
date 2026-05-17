@@ -745,7 +745,10 @@
         <div class="space-y-4">
           <div class="flex items-start gap-3">
             <i class="fa-solid fa-location-dot text-teal text-sm mt-0.5 flex-shrink-0"></i>
-            <span class="text-white/55 text-sm font-light leading-relaxed">Av. del Lago 1250,<br/>Buenos Aires, Argentina</span>
+            <a href="https://maps.app.goo.gl/qu6QHuXo5PCktqHj9" target="_blank"
+               class="text-white/55 text-sm font-light leading-relaxed hover:text-teal transition-colors">
+              Formosa,<br/>Formosa, Argentina
+            </a>
           </div>
           <div class="flex items-center gap-3">
             <i class="fa-solid fa-phone text-teal text-sm flex-shrink-0"></i>
@@ -762,6 +765,29 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- Map embed -->
+    <div class="mb-10 reveal">
+      <div class="text-[.6rem] tracking-[.3em] uppercase text-teal font-semibold mb-4">Cómo llegar</div>
+      <div class="relative overflow-hidden" style="height:260px;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3543.847!2d-58.171941!3d-26.173837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x945ca5e97e401e65%3A0xcd6e8875b7ab4a5b!2sAguaMarina%20Spa-Apart!5e0!3m2!1ses!2sar!4v1716000000000!5m2!1ses!2sar"
+          width="100%" height="260"
+          style="border:0; filter:saturate(0.7) contrast(1.05) brightness(0.9);"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="AguaMarina Spa-Apart — Formosa, Argentina">
+        </iframe>
+        <div class="absolute top-3 left-3 bg-ink/90 backdrop-blur-sm border border-teal/20 px-4 py-3">
+          <div class="font-serif font-bold text-white text-sm">AguaMarina Spa-Apart</div>
+          <div class="text-white/40 text-xs mt-0.5">Formosa, Argentina</div>
+          <a href="https://maps.app.goo.gl/qu6QHuXo5PCktqHj9" target="_blank"
+             class="text-teal text-[.6rem] tracking-[.15em] uppercase font-semibold mt-1.5 block hover:text-teal-l transition-colors">
+            Ver en Google Maps →
+          </a>
+        </div>
+      </div>
     </div>
 
     <!-- Bottom bar -->
@@ -803,3 +829,4 @@
 
 </body>
 </html>
+
